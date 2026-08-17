@@ -1,0 +1,1435 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>رسيس | Rasis — دليل النزيل</title>
+
+    <meta
+        name="description"
+        content="دليل النزيل في رسيس | Rasis، كل ما تحتاجه أثناء إقامتك."
+    >
+
+    <link rel="stylesheet" href="css/global.css">
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+    window.rasisSupabase = window.supabase.createClient(
+        " https://ubzysdrnsaisgrsxsxli.supabase.co/rest/v1/ ",
+        " sb_publishable_avhwdEmF_pFYZP5wMBz1Vg_jWMsFxl6  "
+    );
+
+    console.log("Rasis Supabase Connected:", window.rasisSupabase);
+</script>
+</head>
+
+<body>
+
+<!-- =========================
+     HEADER
+========================= -->
+
+<header class="header">
+
+    <div class="header-inner">
+
+        <a href="#home" class="logo">
+            <img src="assets/logo.png" alt="Rasis Logo">
+            <div class="logo-text">
+                <span>رسيس</span>
+                <small>RASIS</small>
+            </div>
+        </a>
+
+        <nav class="nav">
+
+            <a href="#home" class="nav-link active" data-ar="الرئيسية" data-en="Home">
+                الرئيسية
+            </a>
+
+            <a href="#guide" class="nav-link" data-ar="دليل النزيل" data-en="Guest Guide">
+                دليل النزيل
+            </a>
+
+            <a href="#rating" class="nav-link" data-ar="تقييم تجربتك" data-en="Rate Your Stay">
+                تقييم تجربتك
+            </a>
+
+            <a href="#contact" class="nav-link" data-ar="تواصل معنا" data-en="Contact Us">
+                تواصل معنا
+            </a>
+
+        </nav>
+
+        <div class="header-actions">
+
+            <!-- Language -->
+            <button class="language-btn" id="languageBtn">
+                <span id="languageText">EN</span>
+            </button>
+
+            <!-- Theme -->
+            <button
+                class="theme-btn"
+                id="themeBtn"
+                aria-label="تغيير الوضع"
+                title="تغيير الوضع"
+            >
+                🌙
+            </button>
+
+        </div>
+
+    </div>
+
+</header>
+
+
+<!-- =========================
+     HERO
+========================= -->
+
+<main>
+
+<section class="hero" id="home">
+
+    <div class="hero-content">
+
+        <span class="welcome-label" data-ar="أهلاً بك في" data-en="Welcome to">
+            أهلاً بك في
+        </span>
+
+        <h1>
+            <span>رسيس</span>
+            <br>
+
+            <span
+                class="hero-english"
+                data-ar="إقامة مريحة تبدأ من هنا"
+                data-en="Your comfortable stay starts here"
+            >
+                إقامة مريحة تبدأ من هنا
+            </span>
+        </h1>
+
+        <p
+            class="hero-description"
+            data-ar="دليلك الكامل لإقامة سهلة ومريحة في رسيس"
+            data-en="Your complete guide for an easy and comfortable stay at Rasis"
+        >
+            دليلك الكامل لإقامة سهلة ومريحة في رسيس
+        </p>
+
+        <div class="host-card">
+
+            <div class="host-avatar">
+                أ
+            </div>
+
+            <div>
+                <small
+                    data-ar="مسؤولة تجربة النزيل"
+                    data-en="Guest Experience"
+                >
+                    مسؤولة تجربة النزيل
+                </small>
+
+                <strong>
+                    أميرة القحطاني
+                </strong>
+            </div>
+
+        </div>
+
+
+        <div class="hero-buttons">
+
+            <a href="#guide" class="primary-btn">
+
+                <span>📖</span>
+
+                <span
+                    data-ar="دليل النزيل"
+                    data-en="Guest Guide"
+                >
+                    دليل النزيل
+                </span>
+
+            </a>
+
+
+            <a href="#rating" class="rating-hero-btn">
+
+                <span class="rating-btn-icon">★</span>
+
+                <span
+                    data-ar="قيّم تجربتك"
+                    data-en="Rate Your Stay"
+                >
+                    قيّم تجربتك
+                </span>
+
+            </a>
+
+        </div>
+
+        <div class="address">
+
+            <span>📍</span>
+
+            <span
+                data-ar="جدة / حي النهضة / شارع الصفا"
+                data-en="Jeddah / Al Nahdah District / Al Safa Street"
+            >
+                جدة / حي النهضة / شارع الصفا
+            </span>
+
+        </div>
+
+    </div>
+
+
+    <div class="hero-visual">
+
+        <div class="hero-image">
+
+            <div class="hero-image-overlay"></div>
+
+            <div class="hero-logo">
+                <img src="assets/logo.png" alt="Rasis">
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     QUICK ACCESS
+========================= -->
+
+<section class="quick-section">
+
+    <div class="quick-grid">
+
+        <a href="#internet" class="quick-card">
+            <span>📶</span>
+            <strong data-ar="الإنترنت" data-en="Wi-Fi">الإنترنت</strong>
+            <small data-ar="بيانات الشبكة" data-en="Network details">
+                بيانات الشبكة
+            </small>
+        </a>
+
+        <a href="#stay" class="quick-card">
+            <span>🕐</span>
+            <strong data-ar="أوقات الإقامة" data-en="Stay Times">
+                أوقات الإقامة
+            </strong>
+            <small data-ar="الدخول والخروج" data-en="Check-in & Check-out">
+                الدخول والخروج
+            </small>
+        </a>
+
+        <a href="#cleaning" class="quick-card">
+            <span>🧹</span>
+            <strong data-ar="النظافة" data-en="Cleaning">
+                النظافة
+            </strong>
+            <small data-ar="طلب التنظيف" data-en="Cleaning request">
+                طلب التنظيف
+            </small>
+        </a>
+
+        <a href="#parking" class="quick-card">
+            <span>🚗</span>
+            <strong data-ar="المواقف" data-en="Parking">
+                المواقف
+            </strong>
+            <small data-ar="مواقف مجانية" data-en="Free parking">
+                مواقف مجانية
+            </small>
+        </a>
+
+        <a href="#rules" class="quick-card">
+            <span>📋</span>
+            <strong data-ar="تعليمات الوحدة" data-en="Unit Rules">
+                تعليمات الوحدة
+            </strong>
+            <small data-ar="مهم قبل الإقامة" data-en="Important information">
+                مهم قبل الإقامة
+            </small>
+        </a>
+
+        <a href="#contact" class="quick-card">
+            <span>🎧</span>
+            <strong data-ar="التواصل" data-en="Contact">
+                التواصل
+            </strong>
+            <small data-ar="نحن هنا لمساعدتك" data-en="We're here to help">
+                نحن هنا لمساعدتك
+            </small>
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     RATING SECTION
+========================= -->
+
+<section class="rating-section" id="rating">
+
+    <div class="rating-background-glow"></div>
+
+    <div class="rating-container">
+
+        <div class="rating-heading">
+
+            <span class="section-kicker">
+                ★ Guest Experience
+            </span>
+
+            <h2
+                data-ar="كيف كانت تجربتك مع أميرة؟"
+                data-en="How was your experience with Amira?"
+            >
+                كيف كانت تجربتك مع أميرة؟
+            </h2>
+
+            <p
+                data-ar="رأيك يهمنا، ويساعدنا نخلي تجربة كل نزيل أفضل."
+                data-en="Your feedback matters and helps us make every guest's stay better."
+            >
+                رأيك يهمنا، ويساعدنا نخلي تجربة كل نزيل أفضل.
+            </p>
+
+        </div>
+
+
+        <!-- BOT -->
+
+        <div class="rating-bot">
+
+            <div class="bot-header">
+
+                <div class="bot-avatar">
+                    ★
+                </div>
+
+                <div>
+                    <strong
+                        data-ar="مساعد التقييم"
+                        data-en="Rating Assistant"
+                    >
+                        مساعد التقييم
+                    </strong>
+
+                    <small
+                        data-ar="دقيقة واحدة فقط"
+                        data-en="Takes less than a minute"
+                    >
+                        دقيقة واحدة فقط
+                    </small>
+                </div>
+
+                <div class="bot-status">
+                    <span></span>
+                    <span
+                        data-ar="متصل"
+                        data-en="Online"
+                    >
+                        متصل
+                    </span>
+                </div>
+
+            </div>
+
+
+            <div class="bot-message">
+
+                <div class="message-avatar">
+                    ★
+                </div>
+
+                <div class="message-bubble">
+
+                    <span
+                        data-ar="مرحباً! 👋 قبل ما تغادر، نبي نعرف كيف كانت إقامتك في رسيس."
+                        data-en="Hello! 👋 Before you leave, we'd love to know how your stay at Rasis was."
+                    >
+                        مرحباً! 👋 قبل ما تغادر، نبي نعرف كيف كانت إقامتك في رسيس.
+                    </span>
+
+                    <strong
+                        data-ar="كيف تقيّم تجربتك؟"
+                        data-en="How would you rate your experience?"
+                    >
+                        كيف تقيّم تجربتك؟
+                    </strong>
+<div class="rating-details">
+
+    <div class="rating-question">
+        <div class="question-info">
+            <span class="question-icon">🧹</span>
+            <span>كيف كانت النظافة؟</span>
+        </div>
+
+        <div class="stars" data-rating="cleanliness">
+            <button data-value="1">★</button>
+            <button data-value="2">★</button>
+            <button data-value="3">★</button>
+            <button data-value="4">★</button>
+            <button data-value="5">★</button>
+        </div>
+    </div>
+
+
+    <div class="rating-question">
+        <div class="question-info">
+            <span class="question-icon">🤫</span>
+            <span>كيف كان الهدوء؟</span>
+        </div>
+
+        <div class="stars" data-rating="quiet">
+            <button data-value="1">★</button>
+            <button data-value="2">★</button>
+            <button data-value="3">★</button>
+            <button data-value="4">★</button>
+            <button data-value="5">★</button>
+        </div>
+    </div>
+
+
+    <div class="rating-question">
+        <div class="question-info">
+            <span class="question-icon">🛏️</span>
+            <span>كيف كانت راحة الوحدة؟</span>
+        </div>
+
+        <div class="stars" data-rating="comfort">
+            <button data-value="1">★</button>
+            <button data-value="2">★</button>
+            <button data-value="3">★</button>
+            <button data-value="4">★</button>
+            <button data-value="5">★</button>
+        </div>
+    </div>
+
+
+    <div class="rating-question">
+        <div class="question-info">
+            <span class="question-icon">👩🏻</span>
+            <span>كيف كان التعامل والخدمة؟</span>
+        </div>
+
+        <div class="stars" data-rating="service">
+            <button data-value="1">★</button>
+            <button data-value="2">★</button>
+            <button data-value="3">★</button>
+            <button data-value="4">★</button>
+            <button data-value="5">★</button>
+        </div>
+    </div>
+
+
+    <div class="rating-question">
+        <div class="question-info">
+            <span class="question-icon">📍</span>
+            <span>كيف كان الموقع؟</span>
+        </div>
+
+        <div class="stars" data-rating="location">
+            <button data-value="1">★</button>
+            <button data-value="2">★</button>
+            <button data-value="3">★</button>
+            <button data-value="4">★</button>
+            <button data-value="5">★</button>
+            
+        </div>
+    </div>
+<!-- GUEST COMMENT -->
+
+<div class="guest-comment">
+
+    <div class="guest-comment-heading">
+
+        <span class="comment-icon">
+            💬
+        </span>
+
+        <div>
+
+            <strong
+                data-ar="عندك ملاحظة أو اقتراح؟"
+                data-en="Have a comment or suggestion?"
+            >
+                عندك ملاحظة أو اقتراح؟
+            </strong>
+
+            <small
+                data-ar="ملاحظتك تساعد أميرة وفريق رسيس على تحسين تجربة النزلاء."
+                data-en="Your feedback helps Amira and the Rasis team improve the guest experience."
+            >
+                ملاحظتك تساعد أميرة وفريق رسيس على تحسين تجربة النزلاء.
+            </small>
+
+        </div>
+
+    </div>
+
+
+    <textarea
+        id="guestComment"
+        maxlength="500"
+        placeholder="اكتب ملاحظتك هنا..."
+        data-placeholder-ar="اكتب ملاحظتك هنا..."
+        data-placeholder-en="Write your comment here..."
+    ></textarea>
+
+
+    <div class="comment-counter">
+
+        <span id="commentCounter">
+            0 / 500
+        </span>
+
+    </div>
+
+</div>
+</div>
+                </div>
+
+            </div>
+<!-- GUEST INFORMATION -->
+
+<div class="guest-info">
+
+    <div class="guest-info-heading">
+
+        <div class="guest-info-icon">
+            👤
+        </div>
+
+        <div>
+            <strong
+                data-ar="معلومات النزيل"
+                data-en="Guest Information"
+            >
+                معلومات النزيل
+            </strong>
+
+            <small
+                data-ar="اختيارية — تظهر لإدارة رسيس فقط"
+                data-en="Optional — visible only to Rasis management"
+            >
+                اختيارية — تظهر لإدارة رسيس فقط
+            </small>
+        </div>
+
+    </div>
+
+
+    <div class="guest-info-fields">
+
+        <div class="guest-field">
+
+            <label
+                for="guestName"
+                data-ar="الاسم"
+                data-en="Name"
+            >
+                الاسم
+            </label>
+
+            <input
+                type="text"
+                id="guestName"
+                name="guestName"
+                placeholder="اكتب اسمك"
+                data-placeholder-ar="اكتب اسمك"
+                data-placeholder-en="Enter your name"
+                autocomplete="name"
+            >
+
+        </div>
+
+
+        <div class="guest-field">
+
+            <label
+                for="guestPhone"
+                data-ar="رقم الجوال"
+                data-en="Phone Number"
+            >
+                رقم الجوال
+            </label>
+
+            <input
+                type="tel"
+                id="guestPhone"
+                name="guestPhone"
+                placeholder="05xxxxxxxx"
+                data-placeholder-ar="05xxxxxxxx"
+                data-placeholder-en="05xxxxxxxx"
+                inputmode="tel"
+                autocomplete="tel"
+            >
+
+        </div>
+
+    </div>
+
+</div>
+
+            <!-- STARS -->
+
+            <div class="stars-wrapper">
+
+                <button class="star" data-rating="1">★</button>
+                <button class="star" data-rating="2">★</button>
+                <button class="star" data-rating="3">★</button>
+                <button class="star" data-rating="4">★</button>
+                <button class="star" data-rating="5">★</button>
+
+            </div>
+
+
+            <div class="rating-label" id="ratingLabel">
+
+                <span
+                    data-ar="اختر عدد النجوم"
+                    data-en="Choose your rating"
+                >
+                    اختر عدد النجوم
+                </span>
+
+            </div>
+
+
+           <!-- RATING FOLLOWUP -->
+
+<div class="rating-followup hidden" id="ratingFollowup">
+
+    <div class="followup-header">
+
+        <span class="followup-icon">
+            🤖
+        </span>
+
+        <div>
+            <strong
+                data-ar="مساعد التقييم"
+                data-en="Rating Assistant"
+            >
+                مساعد التقييم
+            </strong>
+
+            <p id="followupText">
+                فضلاً أكمل تقييم جميع الجوانب.
+            </p>
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- SUBMIT RATING -->
+
+<div class="rating-submit-area">
+
+    <button
+        type="button"
+        class="rating-submit-btn"
+        id="submitRatingBtn"
+    >
+
+        <span class="submit-icon">
+            ⭐
+        </span>
+
+        <span
+            data-ar="إرسال التقييم"
+            data-en="Submit Review"
+        >
+            إرسال التقييم
+        </span>
+
+    </button>
+
+    <small
+        class="submit-note"
+        data-ar="سيتم إرسال تقييمك بعد الضغط على الزر"
+        data-en="Your review will be sent after pressing the button"
+    >
+        سيتم إرسال تقييمك بعد الضغط على الزر
+    </small>
+
+</div>
+
+
+
+            <div class="rating-result hidden" id="ratingResult">
+
+                <div class="result-icon">
+                    ✓
+                </div>
+
+                <h3
+                    data-ar="شكراً لك! 🤍"
+                    data-en="Thank you! 🤍"
+                >
+                    شكراً لك! 🤍
+                </h3>
+
+                <p
+                    data-ar="تقييمك يساعد أميرة وفريق رسيس على تقديم تجربة أفضل للنزلاء."
+                    data-en="Your feedback helps Amira and the Rasis team create a better guest experience."
+                >
+                    تقييمك يساعد أميرة وفريق رسيس على تقديم تجربة أفضل للنزلاء.
+                </p>
+
+                <a
+                    href="index.html"
+                    class="back-home-btn"
+                    id="reviewLink"
+                    target="_blank"
+                >
+                    ⭐
+
+                    <span
+                        data-ar="  العودة الى الصفحة الرئيسية "
+                        data-en="Return to Main Page"
+                    >
+                       العودة الى الصفحة الرئيسية
+                    </span>
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     GUIDE
+========================= -->
+
+<section class="section" id="guide">
+
+    <div class="section-title">
+
+        <span>📖</span>
+
+        <div>
+
+            <small
+                data-ar="كل ما تحتاجه"
+                data-en="Everything you need"
+            >
+                كل ما تحتاجه
+            </small>
+
+            <h2
+                data-ar="دليل النزيل"
+                data-en="Guest Guide"
+            >
+                دليل النزيل
+            </h2>
+
+        </div>
+
+    </div>
+
+
+    <!-- STAY -->
+
+    <article class="info-card" id="stay">
+
+        <div class="card-icon">
+            🕐
+        </div>
+
+        <div class="card-content">
+
+            <h3
+                data-ar="أوقات الإقامة"
+                data-en="Stay Times"
+            >
+                أوقات الإقامة
+            </h3>
+
+            <div class="time-grid">
+
+                <div class="time-box">
+
+                    <span>🚪</span>
+
+                    <small
+                        data-ar="تسجيل الدخول"
+                        data-en="Check-in"
+                    >
+                        تسجيل الدخول
+                    </small>
+
+                    <strong>03:00 PM</strong>
+
+                </div>
+
+                <div class="time-box">
+
+                    <span>🚪</span>
+
+                    <small
+                        data-ar="تسجيل الخروج"
+                        data-en="Check-out"
+                    >
+                        تسجيل الخروج
+                    </small>
+
+                    <strong>2:00 PM</strong>
+
+                </div>
+
+            </div>
+
+            <div class="notice">
+
+                <strong
+                    data-ar="الدخول المبكر"
+                    data-en="Early check-in"
+                >
+                    الدخول المبكر
+                </strong>
+
+                <span
+                    data-ar="حسب التوافر."
+                    data-en="Subject to availability."
+                >
+                    حسب التوافر.
+                </span>
+
+            </div>
+
+            <div class="notice">
+
+                <strong
+                    data-ar="الخروج المتأخر"
+                    data-en="Late check-out"
+                >
+                    الخروج المتأخر
+                </strong>
+
+                <span
+                    data-ar="في غير أوقات الموسم برسوم."
+                    data-en="Available outside peak season for an additional fee."
+                >
+                    في غير أوقات الموسم برسوم.
+                </span>
+
+            </div>
+
+        </div>
+
+    </article>
+
+
+    <!-- INTERNET -->
+
+    <article class="info-card" id="internet">
+
+        <div class="card-icon">
+            📶
+        </div>
+
+        <div class="card-content">
+
+            <h3
+                data-ar="الإنترنت"
+                data-en="Wi-Fi"
+            >
+                الإنترنت
+            </h3>
+
+            <p
+                data-ar="استخدم البيانات التالية للاتصال بالشبكة."
+                data-en="Use the details below to connect to the network."
+            >
+                استخدم البيانات التالية للاتصال بالشبكة.
+            </p>
+
+            <div class="wifi-box">
+
+                <div class="wifi-row">
+
+                    <div>
+                        <small
+                            data-ar="اسم الشبكة"
+                            data-en="Network name"
+                        >
+                            اسم الشبكة
+                        </small>
+
+                        <strong>Rasis.G.2.4G</strong>
+                    </div>
+
+                    <button
+                        class="copy-btn"
+                        data-copy="Rasis.G.2.4G"
+                        title="نسخ"
+                    >
+                        ⧉
+                    </button>
+
+                </div>
+
+
+                <div class="wifi-row">
+
+                    <div>
+
+                        <small
+                            data-ar="كلمة المرور"
+                            data-en="Password"
+                        >
+                            كلمة المرور
+                        </small>
+
+                        <strong
+                            id="wifiPassword"
+                            class="password-hidden"
+                        >
+                            ••••••••
+                        </strong>
+
+                    </div>
+
+                    <div class="wifi-actions">
+
+                        <button
+                            class="password-btn"
+                            id="passwordBtn"
+                            title="إظهار كلمة المرور"
+                        >
+                            👁
+                        </button>
+
+                        <button
+                            class="copy-btn"
+                            id="copyPassword"
+                            data-copy="55556666"
+                            title="نسخ"
+                        >
+                            ⧉
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </article>
+
+
+    <!-- CLEANING -->
+
+    <article class="info-card" id="cleaning">
+
+        <div class="card-icon">
+            🧹
+        </div>
+
+        <div class="card-content">
+
+            <h3
+                data-ar="النظافة والإقامة"
+                data-en="Cleaning"
+            >
+                النظافة والإقامة
+            </h3>
+
+            <div class="steps">
+
+                <div class="step">
+
+                    <span>01</span>
+
+                    <div>
+
+                        <strong
+                            data-ar="طلب التنظيف"
+                            data-en="Request cleaning"
+                        >
+                            طلب التنظيف
+                        </strong>
+
+                        <p
+                            data-ar="اضغط على زر التنظيف عند الباب، أو أبلغ الاستقبال، أو اتصل بهم."
+                            data-en="Press the cleaning button at the door, inform reception, or call them."
+                        >
+                            اضغط على زر التنظيف عند الباب، أو أبلغ الاستقبال، أو اتصل بهم.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="step">
+
+                    <span>02</span>
+
+                    <div>
+
+                        <strong
+                            data-ar="وقت التنظيف"
+                            data-en="Cleaning time"
+                        >
+                            وقت التنظيف
+                        </strong>
+
+                        <p
+                            data-ar="تتم خدمة التنظيف بعد الساعة 05:00 PM."
+                            data-en="Cleaning service is provided after 05:00 PM."
+                        >
+                            تتم خدمة التنظيف بعد الساعة 05:00 PM.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="step">
+
+                    <span>03</span>
+
+                    <div>
+
+                        <strong
+                            data-ar="التنظيف اليومي"
+                            data-en="Daily cleaning"
+                        >
+                            التنظيف اليومي
+                        </strong>
+
+                        <p
+                            data-ar="خدمة النظافة متوفرة يومياً."
+                            data-en="Cleaning service is available daily."
+                        >
+                            خدمة النظافة متوفرة يومياً.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </article>
+
+
+    <!-- PARKING -->
+
+    <article class="info-card" id="parking">
+
+        <div class="card-icon">
+            🚗
+        </div>
+
+        <div class="card-content">
+
+            <h3
+                data-ar="المواقف"
+                data-en="Parking"
+            >
+                المواقف
+            </h3>
+
+            <div class="parking-grid">
+
+                <div>
+                    <span>🅿️</span>
+
+                    <strong
+                        data-ar="مواقف مجانية"
+                        data-en="Free parking"
+                    >
+                        مواقف مجانية
+                    </strong>
+
+                    <small
+                        data-ar="متاحة للنزلاء"
+                        data-en="Available for guests"
+                    >
+                        متاحة للنزلاء
+                    </small>
+                </div>
+
+                <div>
+                    <span>♿</span>
+
+                    <strong
+                        data-ar="مواقف ذوي الاحتياجات الخاصة"
+                        data-en="Accessible parking"
+                    >
+                        مواقف ذوي الاحتياجات الخاصة
+                    </strong>
+
+                    <small
+                        data-ar="يرجى تركها لمن يحتاجها"
+                        data-en="Please leave these spaces for those who need them"
+                    >
+                        يرجى تركها لمن يحتاجها
+                    </small>
+                </div>
+
+            </div>
+
+            <div class="notice">
+
+                <span
+                    data-ar="يرجى الالتزام بتعليمات المواقف والمحافظة على المساحات المخصصة."
+                    data-en="Please follow parking instructions and keep designated spaces clear."
+                >
+                    يرجى الالتزام بتعليمات المواقف والمحافظة على المساحات المخصصة.
+                </span>
+
+            </div>
+
+        </div>
+
+    </article>
+
+
+    <!-- RULES -->
+
+    <article class="info-card" id="rules">
+
+        <div class="card-icon">
+            📋
+        </div>
+
+        <div class="card-content">
+
+            <h3
+                data-ar="تعليمات الوحدة"
+                data-en="Unit Rules"
+            >
+                تعليمات الوحدة
+            </h3>
+
+            <div class="rules-list">
+
+                <div class="rule">
+                    <span>🚭</span>
+                    <strong
+                        data-ar="ممنوع التدخين داخل الوحدة"
+                        data-en="No smoking inside the unit"
+                    >
+                        ممنوع التدخين داخل الوحدة
+                    </strong>
+                </div>
+
+                <div class="rule">
+                    <span>🚫</span>
+                    <strong
+                        data-ar="ممنوع إقامة الحفلات أو التجمعات المزعجة"
+                        data-en="No parties or disruptive gatherings"
+                    >
+                        ممنوع إقامة الحفلات أو التجمعات المزعجة
+                    </strong>
+                </div>
+
+                <div class="rule">
+                    <span>🛋️</span>
+                    <strong
+                        data-ar="المحافظة على الأثاث ومحتويات الوحدة"
+                        data-en="Please take care of the furniture and unit contents"
+                    >
+                        المحافظة على الأثاث ومحتويات الوحدة
+                    </strong>
+                </div>
+
+                <div class="rule">
+                    <span>🔇</span>
+                    <strong
+                        data-ar="المحافظة على الهدوء وعدم إزعاج الآخرين"
+                        data-en="Please keep noise to a minimum"
+                    >
+                        المحافظة على الهدوء وعدم إزعاج الآخرين
+                    </strong>
+                </div>
+
+                <div class="rule">
+                    <span>👥</span>
+                    <strong
+                        data-ar="الالتزام بعدد النزلاء المسموح به"
+                        data-en="Please respect the permitted occupancy"
+                    >
+                        الالتزام بعدد النزلاء المسموح به
+                    </strong>
+                </div>
+
+                <div class="rule">
+                    <span>🗑️</span>
+                    <strong
+                        data-ar="المحافظة على النظافة والتخلص من النفايات بشكل مناسب"
+                        data-en="Please keep the unit clean and dispose of waste properly"
+                    >
+                        المحافظة على النظافة والتخلص من النفايات بشكل مناسب
+                    </strong>
+                </div>
+
+                <div class="rule">
+                    <span>💳</span>
+                    <strong
+                        data-ar="المحافظة على بطاقة الدخول"
+                        data-en="Please take care of the access card"
+                    >
+                        المحافظة على بطاقة الدخول
+                    </strong>
+                </div>
+
+            </div>
+
+        </div>
+
+    </article>
+
+
+    <!-- DOOR -->
+
+    <article class="info-card">
+
+        <div class="card-icon">
+            🔐
+        </div>
+
+        <div class="card-content">
+
+            <h3
+                data-ar="فتح باب الوحدة"
+                data-en="Accessing your unit"
+            >
+                فتح باب الوحدة
+            </h3>
+
+            <div class="door-box">
+
+                <div class="door-icon">
+                    💳
+                </div>
+
+                <div>
+
+                    <strong
+                        data-ar="الباب يفتح بالبطاقة"
+                        data-en="The door opens with your access card"
+                    >
+                        الباب يفتح بالبطاقة
+                    </strong>
+
+                    <p
+                        data-ar="احتفظ بالبطاقة معك أثناء خروجك من الوحدة."
+                        data-en="Keep your access card with you when leaving the unit."
+                    >
+                        احتفظ بالبطاقة معك أثناء خروجك من الوحدة.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </article>
+
+</section>
+
+
+<!-- =========================
+     CONTACT
+========================= -->
+
+<section class="contact-section" id="contact">
+
+    <div class="contact-container">
+
+        <div>
+
+            <span class="section-kicker">
+                🎧 Contact
+            </span>
+
+            <h2
+                data-ar="نحن هنا لمساعدتك"
+                data-en="We're here to help"
+            >
+                نحن هنا لمساعدتك
+            </h2>
+
+            <p
+                data-ar="إذا احتجت أي مساعدة أثناء إقامتك، تواصل مع الاستقبال."
+                data-en="If you need any assistance during your stay, contact reception."
+            >
+                إذا احتجت أي مساعدة أثناء إقامتك، تواصل مع الاستقبال.
+            </p>
+
+        </div>
+
+
+        <div class="contact-card">
+
+            <span>☎️</span>
+
+            <small
+                data-ar="رقم الاستقبال"
+                data-en="Reception"
+            >
+                رقم الاستقبال
+            </small>
+
+            <a href="tel:0555641066">
+                0555641066
+            </a>
+
+        </div>
+
+
+        <a
+            href="https://wa.me/966555641066"
+            target="_blank"
+            class="whatsapp-card"
+        >
+
+            <span>💬</span>
+
+            <div>
+
+                <small
+                    data-ar="للتواصل السريع"
+                    data-en="Quick contact"
+                >
+                    للتواصل السريع
+                </small>
+
+                <strong
+                    data-ar="تواصل معنا عبر واتساب"
+                    data-en="Contact us on WhatsApp"
+                >
+                    تواصل معنا عبر واتساب
+                </strong>
+
+            </div>
+
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     EMERGENCY
+========================= -->
+
+<section class="emergency-section">
+
+    <div class="emergency-content">
+
+        <span class="emergency-icon">
+            ⚠
+        </span>
+
+        <div>
+
+            <h3
+                data-ar="في الحالات الطارئة"
+                data-en="In case of emergency"
+            >
+                في الحالات الطارئة
+            </h3>
+
+            <p
+                data-ar="للحالات الطارئة داخل المنشأة، تواصل مباشرة مع الاستقبال."
+                data-en="For emergencies inside the property, contact reception directly."
+            >
+                للحالات الطارئة داخل المنشأة، تواصل مباشرة مع الاستقبال.
+            </p>
+
+        </div>
+
+        <a href="tel:0555641066">
+            0555641066
+        </a>
+
+    </div>
+
+</section>
+
+</main>
+
+
+<!-- =========================
+     FOOTER
+========================= -->
+
+<footer class="footer">
+
+    <div class="footer-logo">
+
+        <img src="assets/logo.png" alt="Rasis">
+
+        <div>
+
+            <strong>رسيس</strong>
+            <small>RASIS</small>
+
+        </div>
+
+    </div>
+
+
+    <p
+        data-ar="نتمنى لك إقامة مريحة ومميزة 🤍"
+        data-en="Wishing you a comfortable and memorable stay 🤍"
+    >
+        نتمنى لك إقامة مريحة ومميزة 🤍
+    </p>
+
+
+    <div class="footer-bottom">
+
+        <span>
+            © 2026 Rasis
+        </span>
+
+        <span>
+            أميرة القحطاني
+        </span>
+
+    </div>
+
+</footer>
+
+
+<script src="js/script.js"></script>
+
+</body>
+</html>

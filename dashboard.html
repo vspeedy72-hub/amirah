@@ -1,0 +1,3729 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>لوحة أميرة | Rasis</title>
+
+    <link
+        rel="stylesheet"
+        href="css/global.css"
+    >
+
+    <style>
+
+        /* =================================================
+           DASHBOARD
+        ================================================= */
+
+        .dashboard-page {
+            min-height: 100vh;
+            padding: 40px 5%;
+        }
+
+
+        .dashboard-container {
+            max-width: 1400px;
+            margin: auto;
+        }
+
+
+        /* HEADER */
+
+        .dashboard-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 30px;
+
+            margin-bottom: 35px;
+        }
+
+
+        .dashboard-brand {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+
+
+        .dashboard-logo {
+            width: 65px;
+            height: 65px;
+
+            object-fit: contain;
+
+            border-radius: 18px;
+
+            background: rgba(255,255,255,.7);
+
+            padding: 10px;
+        }
+
+
+        .dashboard-title small {
+            display: block;
+
+            color: #a88345;
+
+            font-size: 13px;
+
+            margin-bottom: 5px;
+        }
+
+
+        .dashboard-title h1 {
+            margin: 0;
+
+            font-size: 30px;
+        }
+
+
+        .dashboard-title p {
+            margin: 6px 0 0;
+
+            opacity: .65;
+        }
+
+
+        .dashboard-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+
+        .dashboard-action {
+            border: 1px solid rgba(160,120,60,.25);
+
+            background: rgba(255,255,255,.65);
+
+            padding: 12px 18px;
+
+            border-radius: 14px;
+
+            cursor: pointer;
+
+            font-family: inherit;
+
+            transition: .2s;
+        }
+
+
+        .dashboard-action:hover {
+            transform: translateY(-2px);
+        }
+
+
+        /* SUMMARY */
+
+        .dashboard-summary {
+            display: grid;
+
+            grid-template-columns:
+                repeat(4, 1fr);
+
+            gap: 18px;
+
+            margin-bottom: 25px;
+        }
+
+
+        .summary-card {
+            background:
+                rgba(255,255,255,.72);
+
+            border:
+                1px solid rgba(160,120,60,.16);
+
+            border-radius: 22px;
+
+            padding: 24px;
+
+            box-shadow:
+                0 15px 40px
+                rgba(60,40,20,.06);
+        }
+
+
+        .summary-icon {
+            width: 45px;
+            height: 45px;
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 14px;
+
+            background: rgba(177,137,73,.12);
+
+            font-size: 22px;
+
+            margin-bottom: 18px;
+        }
+
+
+        .summary-card span {
+            display: block;
+
+            font-size: 13px;
+
+            opacity: .6;
+
+            margin-bottom: 7px;
+        }
+
+
+        .summary-card strong {
+            font-size: 30px;
+        }
+
+
+        .summary-stars {
+            color: #b88a3b;
+
+            letter-spacing: 2px;
+
+            font-size: 15px;
+        }
+
+
+        /* MAIN GRID */
+
+        .dashboard-grid {
+            display: grid;
+
+            grid-template-columns:
+                minmax(0, 1.3fr)
+                minmax(320px, .7fr);
+
+            gap: 22px;
+        }
+
+
+        .dashboard-card {
+            background:
+                rgba(255,255,255,.72);
+
+            border:
+                1px solid rgba(160,120,60,.16);
+
+            border-radius: 24px;
+
+            padding: 28px;
+
+            box-shadow:
+                0 15px 40px
+                rgba(60,40,20,.06);
+        }
+
+
+        .card-heading {
+            display: flex;
+
+            align-items: center;
+            justify-content: space-between;
+
+            margin-bottom: 25px;
+        }
+
+
+        .card-heading h2 {
+            margin: 0;
+
+            font-size: 20px;
+        }
+
+
+        .card-heading span {
+            font-size: 13px;
+
+            opacity: .55;
+        }
+
+
+        /* RATINGS */
+
+        .rating-stat {
+            margin-bottom: 22px;
+        }
+
+
+        .rating-stat:last-child {
+            margin-bottom: 0;
+        }
+
+
+        .rating-stat-top {
+            display: flex;
+
+            justify-content: space-between;
+
+            margin-bottom: 8px;
+        }
+
+
+        .rating-stat-name {
+            display: flex;
+
+            align-items: center;
+
+            gap: 8px;
+
+            font-size: 14px;
+        }
+
+
+        .rating-stat-score {
+            font-weight: 700;
+
+            color: #a57a35;
+        }
+
+
+        .rating-bar {
+            height: 9px;
+
+            background:
+                rgba(170,140,100,.12);
+
+            border-radius: 20px;
+
+            overflow: hidden;
+        }
+
+
+        .rating-bar-fill {
+            height: 100%;
+
+            width: 0%;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    #c49a55,
+                    #9d7131
+                );
+
+            border-radius: inherit;
+
+            transition: width .7s ease;
+        }
+
+
+        /* RECENT REVIEWS */
+
+        .review-list {
+            display: flex;
+
+            flex-direction: column;
+
+            gap: 14px;
+        }
+
+
+        .review-item {
+            border:
+                1px solid rgba(160,120,60,.12);
+
+            border-radius: 17px;
+
+            padding: 17px;
+
+            background:
+                rgba(255,255,255,.45);
+        }
+
+
+        .review-top {
+            display: flex;
+
+            align-items: center;
+            justify-content: space-between;
+
+            margin-bottom: 9px;
+        }
+
+
+        .review-date {
+            font-size: 11px;
+
+            opacity: .5;
+        }
+
+
+        .review-stars {
+            color: #b88a3b;
+
+            letter-spacing: 1px;
+        }
+
+
+        .review-details {
+            display: flex;
+
+            flex-wrap: wrap;
+
+            gap: 7px;
+
+            margin-top: 10px;
+        }
+
+
+        .review-tag {
+            font-size: 11px;
+
+            padding: 6px 9px;
+
+            border-radius: 9px;
+
+            background:
+                rgba(177,137,73,.09);
+        }
+
+
+        /* EMPTY */
+
+        .empty-state {
+            text-align: center;
+
+            padding: 45px 20px;
+
+            opacity: .55;
+        }
+
+
+        .empty-state-icon {
+            font-size: 40px;
+
+            margin-bottom: 12px;
+        }
+
+
+        /* DARK MODE */
+
+        body.dark .summary-card,
+        body.dark .dashboard-card {
+
+            background:
+                rgba(35,30,25,.78);
+
+            border-color:
+                rgba(220,180,110,.13);
+        }
+
+
+        body.dark .dashboard-action {
+
+            background:
+                rgba(35,30,25,.75);
+
+            color: #fff;
+        }
+
+
+        body.dark .review-item {
+
+            background:
+                rgba(255,255,255,.03);
+        }
+
+
+        /* RESPONSIVE */
+
+        @media (max-width: 1000px) {
+
+            .dashboard-summary {
+
+                grid-template-columns:
+                    repeat(2, 1fr);
+
+            }
+
+
+            .dashboard-grid {
+
+                grid-template-columns: 1fr;
+
+            }
+
+        }
+
+
+        @media (max-width: 600px) {
+
+            .dashboard-page {
+
+                padding: 25px 16px;
+
+            }
+
+
+            .dashboard-header {
+
+                align-items: flex-start;
+
+                flex-direction: column;
+
+            }
+
+
+            .dashboard-summary {
+
+                grid-template-columns: 1fr;
+
+            }
+
+
+            .dashboard-title h1 {
+
+                font-size: 24px;
+
+            }
+
+
+            .dashboard-card {
+
+                padding: 20px;
+
+            }
+
+        }
+/* =====================================================
+   ALL REVIEWS BUTTON
+===================================================== */
+
+.view-all-reviews-btn {
+
+    border: 1px solid rgba(160,120,60,.22);
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(255,255,255,.85),
+            rgba(250,243,231,.9)
+        );
+
+    color: #8c642d;
+
+    padding: 10px 15px;
+
+    border-radius: 12px;
+
+    font-family: inherit;
+
+    font-size: 12px;
+
+    cursor: pointer;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    transition: .25s ease;
+}
+
+
+.view-all-reviews-btn:hover {
+
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 8px 20px
+        rgba(120,80,30,.12);
+}
+
+
+.view-all-reviews-btn span {
+
+    font-size: 16px;
+
+}
+
+
+/* =====================================================
+   REVIEWS MODAL
+===================================================== */
+
+.reviews-modal {
+
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 9999;
+
+    display: none;
+
+    align-items: center;
+
+    justify-content: center;
+
+    padding: 25px;
+}
+
+
+.reviews-modal.active {
+
+    display: flex;
+
+}
+
+
+.reviews-modal-overlay {
+
+    position: absolute;
+
+    inset: 0;
+
+    background:
+        rgba(25,20,15,.55);
+
+    backdrop-filter:
+        blur(8px);
+}
+
+
+/* =====================================================
+   MODAL BOX
+===================================================== */
+
+.reviews-modal-box {
+
+    position: relative;
+
+    width: min(1000px, 100%);
+
+    max-height: 90vh;
+
+    overflow: hidden;
+
+    background:
+        rgba(255,255,255,.96);
+
+    border:
+        1px solid rgba(160,120,60,.18);
+
+    border-radius: 28px;
+
+    box-shadow:
+        0 30px 100px
+        rgba(0,0,0,.25);
+
+    display: flex;
+
+    flex-direction: column;
+
+    animation:
+        reviewsModalIn .25s ease;
+}
+
+
+@keyframes reviewsModalIn {
+
+    from {
+
+        opacity: 0;
+
+        transform:
+            translateY(20px)
+            scale(.97);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform:
+            translateY(0)
+            scale(1);
+
+    }
+
+}
+
+
+/* =====================================================
+   MODAL HEADER
+===================================================== */
+
+.reviews-modal-header {
+
+    padding: 28px 30px 22px;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: flex-start;
+
+    border-bottom:
+        1px solid rgba(160,120,60,.12);
+}
+
+
+.modal-kicker {
+
+    color: #a57a35;
+
+    font-size: 11px;
+
+    letter-spacing: 1.5px;
+}
+
+
+.reviews-modal-header h2 {
+
+    margin: 6px 0 4px;
+
+    font-size: 26px;
+}
+
+
+.reviews-modal-header p {
+
+    margin: 0;
+
+    opacity: .55;
+
+    font-size: 13px;
+}
+
+
+/* =====================================================
+   CLOSE
+===================================================== */
+
+.close-reviews-modal {
+
+    width: 40px;
+
+    height: 40px;
+
+    border: 0;
+
+    border-radius: 50%;
+
+    background:
+        rgba(160,120,60,.08);
+
+    font-size: 25px;
+
+    cursor: pointer;
+
+    transition: .2s;
+}
+
+
+.close-reviews-modal:hover {
+
+    transform: rotate(90deg);
+
+    background:
+        rgba(160,120,60,.16);
+}
+
+
+/* =====================================================
+   TOOLBAR
+===================================================== */
+
+.reviews-toolbar {
+
+    padding: 18px 30px;
+
+    display: flex;
+
+    gap: 12px;
+
+    border-bottom:
+        1px solid rgba(160,120,60,.08);
+}
+
+
+.reviews-search {
+
+    flex: 1;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 9px;
+
+    padding: 0 14px;
+
+    height: 46px;
+
+    border:
+        1px solid rgba(160,120,60,.15);
+
+    border-radius: 13px;
+
+    background:
+        rgba(255,255,255,.7);
+}
+
+
+.reviews-search input {
+
+    width: 100%;
+
+    border: 0;
+
+    outline: 0;
+
+    background: transparent;
+
+    font-family: inherit;
+
+    font-size: 13px;
+}
+
+
+#reviewFilter {
+
+    height: 46px;
+
+    border:
+        1px solid rgba(160,120,60,.15);
+
+    border-radius: 13px;
+
+    padding: 0 14px;
+
+    background:
+        rgba(255,255,255,.7);
+
+    font-family: inherit;
+
+    cursor: pointer;
+
+    outline: none;
+}
+
+
+/* =====================================================
+   COUNT
+===================================================== */
+
+.all-reviews-count {
+
+    padding: 12px 30px 0;
+
+    font-size: 12px;
+
+    opacity: .55;
+}
+
+
+/* =====================================================
+   LIST
+===================================================== */
+
+.all-reviews-list {
+
+    padding: 18px 30px 30px;
+
+    overflow-y: auto;
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 14px;
+}
+
+
+/* =====================================================
+   REVIEW DETAIL CARD
+===================================================== */
+
+.full-review-card {
+
+    border:
+        1px solid rgba(160,120,60,.14);
+
+    border-radius: 20px;
+
+    padding: 20px;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(255,255,255,.9),
+            rgba(250,246,239,.75)
+        );
+
+    transition: .2s;
+}
+
+
+.full-review-card:hover {
+
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 10px 30px
+        rgba(70,50,25,.07);
+}
+
+
+/* =====================================================
+   REVIEW TOP
+===================================================== */
+
+.full-review-top {
+
+    display: flex;
+
+    align-items: flex-start;
+
+    justify-content: space-between;
+
+    gap: 15px;
+
+    margin-bottom: 17px;
+}
+
+
+.guest-identity {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+}
+
+
+.guest-avatar {
+
+    width: 45px;
+
+    height: 45px;
+
+    border-radius: 14px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    background:
+        rgba(177,137,73,.12);
+
+    font-size: 20px;
+}
+
+
+.guest-name {
+
+    font-weight: 700;
+
+    font-size: 15px;
+}
+
+
+.guest-phone {
+
+    font-size: 11px;
+
+    opacity: .55;
+
+    margin-top: 3px;
+}
+
+
+.full-review-date {
+
+    font-size: 11px;
+
+    opacity: .5;
+}
+
+
+/* =====================================================
+   OVERALL
+===================================================== */
+
+.full-review-overall {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    margin-bottom: 15px;
+}
+
+
+.full-review-stars {
+
+    color: #b88a3b;
+
+    letter-spacing: 2px;
+
+    font-size: 18px;
+}
+
+
+.full-review-score {
+
+    font-size: 13px;
+
+    font-weight: 700;
+
+    color: #8d642d;
+}
+
+
+/* =====================================================
+   DETAIL RATINGS
+===================================================== */
+
+.full-review-details {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(5, 1fr);
+
+    gap: 8px;
+
+    margin-bottom: 15px;
+}
+
+
+.full-detail {
+
+    padding: 10px;
+
+    border-radius: 12px;
+
+    background:
+        rgba(177,137,73,.07);
+
+    text-align: center;
+}
+
+
+.full-detail-icon {
+
+    font-size: 17px;
+
+    display: block;
+
+    margin-bottom: 4px;
+}
+
+
+.full-detail-name {
+
+    display: block;
+
+    font-size: 10px;
+
+    opacity: .55;
+
+    margin-bottom: 3px;
+}
+
+
+.full-detail-value {
+
+    font-weight: 700;
+
+    font-size: 13px;
+
+    color: #9b7033;
+}
+
+
+/* =====================================================
+   COMMENT
+===================================================== */
+
+.full-review-comment {
+
+    border-top:
+        1px solid rgba(160,120,60,.1);
+
+    padding-top: 14px;
+
+    font-size: 13px;
+
+    line-height: 1.8;
+}
+
+
+.full-review-comment-label {
+
+    font-size: 11px;
+
+    opacity: .55;
+
+    margin-bottom: 5px;
+}
+
+
+.full-review-comment p {
+
+    margin: 0;
+
+    white-space: pre-wrap;
+}
+
+
+/* =====================================================
+   NO RESULTS
+===================================================== */
+
+.no-reviews-found {
+
+    text-align: center;
+
+    padding: 60px 20px;
+
+    opacity: .55;
+}
+
+
+.no-reviews-found div {
+
+    font-size: 40px;
+
+    margin-bottom: 10px;
+}
+
+
+/* =====================================================
+   DARK MODE
+===================================================== */
+
+body.dark .reviews-modal-box {
+
+    background:
+        rgba(35,30,25,.97);
+
+    color: #fff;
+}
+
+
+body.dark .reviews-search,
+body.dark #reviewFilter {
+
+    background:
+        rgba(255,255,255,.04);
+
+    color: #fff;
+}
+
+
+body.dark .reviews-search input {
+
+    color: #fff;
+}
+
+
+body.dark .full-review-card {
+
+    background:
+        rgba(255,255,255,.035);
+
+    border-color:
+        rgba(220,180,110,.12);
+}
+
+
+body.dark .view-all-reviews-btn {
+
+    background:
+        rgba(255,255,255,.05);
+
+    color: #e0b66d;
+}
+
+
+/* =====================================================
+   MOBILE
+===================================================== */
+
+@media (max-width: 700px) {
+
+    .reviews-modal {
+
+        padding: 10px;
+
+    }
+
+
+    .reviews-modal-box {
+
+        max-height: 95vh;
+
+        border-radius: 20px;
+
+    }
+
+
+    .reviews-modal-header {
+
+        padding: 22px 20px 18px;
+
+    }
+
+
+    .reviews-toolbar {
+
+        padding: 15px 20px;
+
+        flex-direction: column;
+
+    }
+
+
+    .all-reviews-count {
+
+        padding-right: 20px;
+
+        padding-left: 20px;
+
+    }
+
+
+    .all-reviews-list {
+
+        padding: 15px 20px 25px;
+
+    }
+
+
+    .full-review-details {
+
+        grid-template-columns:
+            repeat(2, 1fr);
+
+    }
+
+
+    .full-review-top {
+
+        flex-direction: column;
+
+    }
+
+}
+/* =====================================================
+   SMART INSIGHTS
+===================================================== */
+
+.smart-insights {
+
+    margin-bottom: 25px;
+
+}
+
+
+.insights-header {
+
+    margin-bottom: 18px;
+
+}
+
+
+.insights-kicker {
+
+    font-size: 11px;
+
+    letter-spacing: 1.5px;
+
+    color: #a57a35;
+
+}
+
+
+.insights-header h2 {
+
+    margin: 6px 0 5px;
+
+    font-size: 22px;
+
+}
+
+
+.insights-header p {
+
+    margin: 0;
+
+    font-size: 13px;
+
+    opacity: .55;
+
+}
+
+
+/* =====================================================
+   INSIGHTS GRID
+===================================================== */
+
+.insights-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, 1fr);
+
+    gap: 16px;
+
+}
+
+
+.insight-card {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 15px;
+
+    padding: 20px;
+
+    border-radius: 20px;
+
+    background:
+        rgba(255,255,255,.72);
+
+    border:
+        1px solid rgba(160,120,60,.14);
+
+    box-shadow:
+        0 12px 35px
+        rgba(60,40,20,.05);
+
+    transition: .25s ease;
+
+}
+
+
+.insight-card:hover {
+
+    transform:
+        translateY(-3px);
+
+    box-shadow:
+        0 18px 40px
+        rgba(60,40,20,.08);
+
+}
+
+
+.insight-icon {
+
+    width: 48px;
+
+    height: 48px;
+
+    flex-shrink: 0;
+
+    border-radius: 15px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    background:
+        rgba(177,137,73,.11);
+
+    font-size: 22px;
+
+}
+
+
+.insight-content {
+
+    min-width: 0;
+
+}
+
+
+.insight-content > span {
+
+    display: block;
+
+    font-size: 11px;
+
+    opacity: .55;
+
+    margin-bottom: 5px;
+
+}
+
+
+.insight-content strong {
+
+    display: block;
+
+    font-size: 24px;
+
+    line-height: 1.2;
+
+}
+
+
+.insight-content small {
+
+    display: block;
+
+    margin-top: 5px;
+
+    font-size: 10px;
+
+    opacity: .5;
+
+}
+
+
+.insight-area {
+
+    font-size: 18px !important;
+
+}
+
+
+/* =====================================================
+   SATISFACTION
+===================================================== */
+
+.satisfaction-card {
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(255,255,255,.9),
+            rgba(249,241,226,.8)
+        );
+
+}
+
+
+/* =====================================================
+   IMPROVEMENT
+===================================================== */
+
+.improvement-card {
+
+    border-color:
+        rgba(190,120,50,.18);
+
+}
+
+
+/* =====================================================
+   ALERT
+===================================================== */
+
+.rating-alert {
+
+    margin-top: 16px;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 14px;
+
+    padding: 17px 20px;
+
+    border-radius: 17px;
+
+    background:
+        rgba(177,137,73,.07);
+
+    border:
+        1px solid rgba(177,137,73,.12);
+
+}
+
+
+.alert-icon {
+
+    width: 42px;
+
+    height: 42px;
+
+    flex-shrink: 0;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border-radius: 13px;
+
+    background:
+        rgba(177,137,73,.12);
+
+    font-size: 19px;
+
+}
+
+
+.rating-alert strong {
+
+    display: block;
+
+    font-size: 13px;
+
+    margin-bottom: 3px;
+
+}
+
+
+.rating-alert p {
+
+    margin: 0;
+
+    font-size: 12px;
+
+    opacity: .6;
+
+}
+
+
+/* =====================================================
+   ALERT ACTIVE
+===================================================== */
+
+.rating-alert.has-warning {
+
+    background:
+        rgba(190,100,50,.08);
+
+    border-color:
+        rgba(190,100,50,.18);
+
+}
+
+
+.rating-alert.has-warning .alert-icon {
+
+    background:
+        rgba(190,100,50,.12);
+
+}
+
+
+/* =====================================================
+   DARK MODE
+===================================================== */
+
+body.dark .insight-card {
+
+    background:
+        rgba(35,30,25,.78);
+
+    border-color:
+        rgba(220,180,110,.12);
+
+}
+
+
+body.dark .satisfaction-card {
+
+    background:
+        rgba(35,30,25,.88);
+
+}
+
+
+body.dark .rating-alert {
+
+    background:
+        rgba(255,255,255,.04);
+
+}
+
+
+/* =====================================================
+   RESPONSIVE
+===================================================== */
+
+@media (max-width: 1100px) {
+
+    .insights-grid {
+
+        grid-template-columns:
+            repeat(2, 1fr);
+
+    }
+
+}
+
+
+@media (max-width: 600px) {
+
+    .insights-grid {
+
+        grid-template-columns: 1fr;
+
+    }
+
+
+    .insight-card {
+
+        padding: 17px;
+
+    }
+
+
+    .insights-header h2 {
+
+        font-size: 19px;
+
+    }
+
+}
+
+    </style>
+
+</head>
+
+
+<body>
+
+<main class="dashboard-page">
+
+    <div class="dashboard-container">
+
+
+        <!-- ============================================
+             HEADER
+        ============================================= -->
+
+        <header class="dashboard-header">
+
+            <div class="dashboard-brand">
+
+                <img
+                    src="assets/logo.png"
+                    alt="Rasis"
+                    class="dashboard-logo"
+                >
+
+                <div class="dashboard-title">
+
+                    <small>
+                        RASIS • GUEST EXPERIENCE
+                    </small>
+
+                    <h1>
+                        لوحة أميرة
+                    </h1>
+
+                    <p>
+                        متابعة تجربة النزلاء والتقييمات
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="dashboard-actions">
+
+                <button
+                    class="dashboard-action"
+                    onclick="location.href='index.html'"
+                >
+                    ← الموقع
+                </button>
+
+                <button
+                    class="dashboard-action"
+                    onclick="loadDashboard()"
+                >
+                    ↻ تحديث
+                </button>
+
+            </div>
+
+        </header>
+
+
+        <!-- ============================================
+             SUMMARY
+        ============================================= -->
+
+        <section class="dashboard-summary">
+
+
+            <div class="summary-card">
+
+                <div class="summary-icon">
+                    ⭐
+                </div>
+
+                <span>
+                    متوسط التقييم
+                </span>
+
+                <strong id="averageRating">
+                    0.0
+                </strong>
+
+                <div
+                    class="summary-stars"
+                    id="averageStars"
+                >
+                    ☆☆☆☆☆
+                </div>
+
+            </div>
+
+
+            <div class="summary-card">
+
+                <div class="summary-icon">
+                    👥
+                </div>
+
+                <span>
+                    إجمالي التقييمات
+                </span>
+
+                <strong id="totalRatings">
+                    0
+                </strong>
+
+            </div>
+
+
+            <div class="summary-card">
+
+                <div class="summary-icon">
+                    🧹
+                </div>
+
+                <span>
+                    متوسط النظافة
+                </span>
+
+                <strong id="cleanlinessAverage">
+                    0.0
+                </strong>
+
+            </div>
+
+
+            <div class="summary-card">
+
+                <div class="summary-icon">
+                    🤝
+                </div>
+
+                <span>
+                    متوسط الخدمة
+                </span>
+
+                <strong id="serviceAverage">
+                    0.0
+                </strong>
+
+            </div>
+
+
+        </section>
+
+
+        <!-- ============================================
+             MAIN CONTENT
+        ============================================= -->
+<!-- =====================================================
+     SMART INSIGHTS
+===================================================== -->
+
+<section class="smart-insights">
+
+    <div class="insights-header">
+
+        <div>
+            <span class="insights-kicker">
+                RASIS • SMART INSIGHTS
+            </span>
+
+            <h2>
+                نظرة ذكية على تجربة النزلاء
+            </h2>
+
+            <p>
+                ملخص سريع يساعد أميرة على فهم تجربة النزلاء.
+            </p>
+        </div>
+
+    </div>
+
+
+    <div class="insights-grid">
+
+
+        <!-- SATISFACTION -->
+
+        <div class="insight-card satisfaction-card">
+
+            <div class="insight-icon">
+                ❤️
+            </div>
+
+            <div class="insight-content">
+
+                <span>
+                    نسبة الرضا
+                </span>
+
+                <strong id="satisfactionRate">
+                    0%
+                </strong>
+
+                <small id="satisfactionText">
+                    لا توجد بيانات كافية
+                </small>
+
+            </div>
+
+        </div>
+
+
+        <!-- COMMENTS -->
+
+        <div class="insight-card">
+
+            <div class="insight-icon">
+                💬
+            </div>
+
+            <div class="insight-content">
+
+                <span>
+                    الملاحظات والاقتراحات
+                </span>
+
+                <strong id="insightComments">
+                    0
+                </strong>
+
+                <small>
+                    ملاحظة من النزلاء
+                </small>
+
+            </div>
+
+        </div>
+
+
+        <!-- BEST AREA -->
+
+        <div class="insight-card">
+
+            <div class="insight-icon">
+                🏆
+            </div>
+
+            <div class="insight-content">
+
+                <span>
+                    أفضل جانب
+                </span>
+
+                <strong
+                    id="bestArea"
+                    class="insight-area"
+                >
+                    —
+                </strong>
+
+                <small id="bestAreaScore">
+                    لا توجد بيانات
+                </small>
+
+            </div>
+
+        </div>
+
+
+        <!-- NEEDS IMPROVEMENT -->
+
+        <div class="insight-card improvement-card">
+
+            <div class="insight-icon">
+                ⚠️
+            </div>
+
+            <div class="insight-content">
+
+                <span>
+                    يحتاج إلى تحسين
+                </span>
+
+                <strong
+                    id="weakArea"
+                    class="insight-area"
+                >
+                    —
+                </strong>
+
+                <small id="weakAreaScore">
+                    لا توجد بيانات
+                </small>
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+
+    <!-- ALERT -->
+
+    <div
+        class="rating-alert"
+        id="ratingAlert"
+    >
+
+        <div class="alert-icon">
+            🔔
+        </div>
+
+        <div>
+
+            <strong>
+                تنبيه أميرة
+            </strong>
+
+            <p id="ratingAlertText">
+                لا توجد تقييمات منخفضة حاليًا.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+        <section class="dashboard-grid">
+
+
+            <!-- RATINGS ANALYSIS -->
+
+            <div class="dashboard-card">
+
+             <div class="card-heading">
+
+    <div>
+        <h2>
+            آخر التقييمات
+        </h2>
+
+        <span id="reviewCount">
+            0 تقييم
+        </span>
+    </div>
+
+    <button
+        class="view-all-reviews-btn"
+        id="viewAllReviewsBtn"
+        type="button"
+    >
+        عرض جميع التقييمات
+        <span>→</span>
+    </button>
+
+</div>
+
+
+                <div class="rating-stat">
+
+                    <div class="rating-stat-top">
+
+                        <div class="rating-stat-name">
+                            🧹 النظافة
+                        </div>
+
+                        <div
+                            class="rating-stat-score"
+                            id="cleanlinessScore"
+                        >
+                            0.0
+                        </div>
+
+                    </div>
+
+                    <div class="rating-bar">
+
+                        <div
+                            class="rating-bar-fill"
+                            id="cleanlinessBar"
+                        ></div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="rating-stat">
+
+                    <div class="rating-stat-top">
+
+                        <div class="rating-stat-name">
+                            🤫 الهدوء
+                        </div>
+
+                        <div
+                            class="rating-stat-score"
+                            id="quietScore"
+                        >
+                            0.0
+                        </div>
+
+                    </div>
+
+                    <div class="rating-bar">
+
+                        <div
+                            class="rating-bar-fill"
+                            id="quietBar"
+                        ></div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="rating-stat">
+
+                    <div class="rating-stat-top">
+
+                        <div class="rating-stat-name">
+                            🛏️ راحة الوحدة
+                        </div>
+
+                        <div
+                            class="rating-stat-score"
+                            id="comfortScore"
+                        >
+                            0.0
+                        </div>
+
+                    </div>
+
+                    <div class="rating-bar">
+
+                        <div
+                            class="rating-bar-fill"
+                            id="comfortBar"
+                        ></div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="rating-stat">
+
+                    <div class="rating-stat-top">
+
+                        <div class="rating-stat-name">
+                            🤝 التعامل والخدمة
+                        </div>
+
+                        <div
+                            class="rating-stat-score"
+                            id="serviceScore"
+                        >
+                            0.0
+                        </div>
+
+                    </div>
+
+                    <div class="rating-bar">
+
+                        <div
+                            class="rating-bar-fill"
+                            id="serviceBar"
+                        ></div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="rating-stat">
+
+                    <div class="rating-stat-top">
+
+                        <div class="rating-stat-name">
+                            📍 الموقع
+                        </div>
+
+                        <div
+                            class="rating-stat-score"
+                            id="locationScore"
+                        >
+                            0.0
+                        </div>
+
+                    </div>
+
+                    <div class="rating-bar">
+
+                        <div
+                            class="rating-bar-fill"
+                            id="locationBar"
+                        ></div>
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+
+            <!-- RECENT REVIEWS -->
+
+
+            <div class="dashboard-card">
+
+                <div class="card-heading">
+
+                    <h2>
+                        آخر التقييمات
+                    </h2>
+
+                    <span id="reviewCount">
+                        0 تقييم
+                    </span>
+
+                </div>
+
+
+                <div
+                    class="review-list"
+                    id="reviewList"
+                >
+
+                    <div class="empty-state">
+
+                        <div class="empty-state-icon">
+                            ⭐
+                        </div>
+
+                        <div>
+                            لا توجد تقييمات حتى الآن
+                        </div>
+
+                        <small>
+                            ستظهر تقييمات النزلاء هنا
+                        </small>
+
+                    </div>
+
+                </div>
+
+            </div>
+<div
+    class="review-list"
+    id="reviewList"
+>
+
+    <div class="empty-state">
+
+        <div class="empty-state-icon">
+            ⭐
+        </div>
+
+        <div>
+            لا توجد تقييمات حتى الآن
+        </div>
+
+        <small>
+            ستظهر تقييمات النزلاء هنا
+        </small>
+
+    </div>
+
+</div>
+
+</div>
+
+
+<!-- ============================================
+     GUEST VOICE
+============================================= -->
+
+<div class="dashboard-card guest-voice-card">
+
+    <div class="card-heading">
+
+        <div>
+
+            <h2>
+                💬 صوت النزلاء
+            </h2>
+
+            <span>
+                ملاحظات واقتراحات النزلاء
+            </span>
+
+        </div>
+
+        <span id="commentCount">
+            0 ملاحظة
+        </span>
+
+    </div>
+
+
+    <div
+        class="guest-comments"
+        id="guestComments"
+    >
+
+        <div class="empty-state">
+
+            <div class="empty-state-icon">
+                💬
+            </div>
+
+            <div>
+                لا توجد ملاحظات حتى الآن
+            </div>
+
+            <small>
+                ستظهر ملاحظات النزلاء هنا
+            </small>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+</section>
+
+        </section>
+
+    </div>
+<!-- =====================================================
+     ALL REVIEWS MODAL
+===================================================== -->
+
+<div
+    class="reviews-modal"
+    id="reviewsModal"
+>
+
+    <div class="reviews-modal-overlay"></div>
+
+    <div class="reviews-modal-box">
+
+        <!-- HEADER -->
+
+        <div class="reviews-modal-header">
+
+            <div>
+
+                <span class="modal-kicker">
+                    RASIS • GUEST EXPERIENCE
+                </span>
+
+                <h2>
+                    جميع التقييمات
+                </h2>
+
+                <p>
+                    جميع آراء وتقييمات النزلاء
+                </p>
+
+            </div>
+
+
+            <button
+                class="close-reviews-modal"
+                id="closeReviewsModal"
+                type="button"
+            >
+                ×
+            </button>
+
+        </div>
+
+
+        <!-- SEARCH -->
+
+        <div class="reviews-toolbar">
+
+            <div class="reviews-search">
+
+                <span>
+                    🔎
+                </span>
+
+                <input
+                    type="text"
+                    id="reviewSearch"
+                    placeholder="ابحث بالاسم أو رقم الجوال..."
+                >
+
+            </div>
+
+
+            <select id="reviewFilter">
+
+                <option value="all">
+                    كل التقييمات
+                </option>
+
+                <option value="5">
+                    ⭐ 5 نجوم
+                </option>
+
+                <option value="4">
+                    ⭐ 4 نجوم
+                </option>
+
+                <option value="3">
+                    ⭐ 3 نجوم
+                </option>
+
+                <option value="2">
+                    ⭐ 2 نجوم
+                </option>
+
+                <option value="1">
+                    ⭐ 1 نجمة
+                </option>
+
+            </select>
+
+        </div>
+
+
+        <!-- COUNT -->
+
+        <div class="all-reviews-count">
+
+            <span id="allReviewsCount">
+                0 تقييم
+            </span>
+
+        </div>
+
+
+        <!-- REVIEWS -->
+
+        <div
+            class="all-reviews-list"
+            id="allReviewsList"
+        >
+
+        </div>
+
+    </div>
+
+</div>
+</main>
+
+
+<script>
+
+/* =====================================================
+   DASHBOARD DATA
+===================================================== */
+
+function getRatings() {
+
+    return JSON.parse(
+        localStorage.getItem("rasisRatings") || "[]"
+    );
+
+}
+
+
+/* =====================================================
+   AVERAGE
+===================================================== */
+
+function calculateAverage(data, key) {
+
+    if (!data.length) return 0;
+
+    const total =
+        data.reduce(
+            (sum, item) =>
+                sum + Number(item[key] || 0),
+            0
+        );
+
+    return total / data.length;
+
+}
+/* =====================================================
+   SMART INSIGHTS
+===================================================== */
+
+function updateSmartInsights(data) {
+
+    const satisfactionElement =
+        document.getElementById(
+            "satisfactionRate"
+        );
+
+    const satisfactionText =
+        document.getElementById(
+            "satisfactionText"
+        );
+
+    const commentsElement =
+        document.getElementById(
+            "insightComments"
+        );
+
+    const bestAreaElement =
+        document.getElementById(
+            "bestArea"
+        );
+
+    const bestAreaScoreElement =
+        document.getElementById(
+            "bestAreaScore"
+        );
+
+    const weakAreaElement =
+        document.getElementById(
+            "weakArea"
+        );
+
+    const weakAreaScoreElement =
+        document.getElementById(
+            "weakAreaScore"
+        );
+
+    const alertElement =
+        document.getElementById(
+            "ratingAlert"
+        );
+
+    const alertText =
+        document.getElementById(
+            "ratingAlertText"
+        );
+
+
+    /* =================================================
+       NO DATA
+    ================================================= */
+
+    if (!data.length) {
+
+        if (satisfactionElement) {
+
+            satisfactionElement.textContent =
+                "0%";
+
+        }
+
+
+        if (satisfactionText) {
+
+            satisfactionText.textContent =
+                "لا توجد بيانات كافية";
+
+        }
+
+
+        if (commentsElement) {
+
+            commentsElement.textContent =
+                "0";
+
+        }
+
+
+        if (bestAreaElement) {
+
+            bestAreaElement.textContent =
+                "—";
+
+        }
+
+
+        if (bestAreaScoreElement) {
+
+            bestAreaScoreElement.textContent =
+                "لا توجد بيانات";
+
+        }
+
+
+        if (weakAreaElement) {
+
+            weakAreaElement.textContent =
+                "—";
+
+        }
+
+
+        if (weakAreaScoreElement) {
+
+            weakAreaScoreElement.textContent =
+                "لا توجد بيانات";
+
+        }
+
+
+        return;
+
+    }
+
+
+    /* =================================================
+       SATISFACTION
+       
+       4 و 5 نجوم = راضٍ
+    ================================================= */
+
+    const satisfied =
+        data.filter(
+            item =>
+                Number(item.overall || 0) >= 4
+        ).length;
+
+
+    const satisfaction =
+        Math.round(
+            (satisfied / data.length) * 100
+        );
+
+
+    if (satisfactionElement) {
+
+        satisfactionElement.textContent =
+            `${satisfaction}%`;
+
+    }
+
+
+    if (satisfactionText) {
+
+        if (satisfaction >= 90) {
+
+            satisfactionText.textContent =
+                "تجربة النزلاء ممتازة جدًا ✨";
+
+        }
+
+        else if (satisfaction >= 75) {
+
+            satisfactionText.textContent =
+                "مستوى رضا ممتاز";
+
+        }
+
+        else if (satisfaction >= 50) {
+
+            satisfactionText.textContent =
+                "هناك مجال للتحسين";
+
+        }
+
+        else {
+
+            satisfactionText.textContent =
+                "تحتاج تجربة النزلاء إلى اهتمام";
+
+        }
+
+    }
+
+
+    /* =================================================
+       COMMENTS
+    ================================================= */
+
+    const comments =
+        data.filter(
+            item =>
+                item.comment &&
+                item.comment.trim() !== ""
+        );
+
+
+    if (commentsElement) {
+
+        commentsElement.textContent =
+            comments.length;
+
+    }
+
+
+    /* =================================================
+       AREAS
+    ================================================= */
+
+    const areas = [
+
+        {
+            key: "cleanliness",
+            name: "🧹 النظافة"
+        },
+
+        {
+            key: "quiet",
+            name: "🤫 الهدوء"
+        },
+
+        {
+            key: "comfort",
+            name: "🛏️ راحة الوحدة"
+        },
+
+        {
+            key: "service",
+            name: "🤝 الخدمة"
+        },
+
+        {
+            key: "location",
+            name: "📍 الموقع"
+        }
+
+    ];
+
+
+    const areaScores =
+        areas.map(area => {
+
+            return {
+
+                ...area,
+
+                score:
+                    calculateAverage(
+                        data,
+                        area.key
+                    )
+
+            };
+
+        });
+
+
+    /* =================================================
+       BEST AREA
+    ================================================= */
+
+    const bestArea =
+        [...areaScores]
+            .sort(
+                (a, b) =>
+                    b.score - a.score
+            )[0];
+
+
+    if (bestAreaElement) {
+
+        bestAreaElement.textContent =
+            bestArea.name;
+
+    }
+
+
+    if (bestAreaScoreElement) {
+
+        bestAreaScoreElement.textContent =
+            `${bestArea.score.toFixed(1)} / 5`;
+
+    }
+
+
+    /* =================================================
+       WEAK AREA
+    ================================================= */
+
+    const weakArea =
+        [...areaScores]
+            .sort(
+                (a, b) =>
+                    a.score - b.score
+            )[0];
+
+
+    if (weakAreaElement) {
+
+        weakAreaElement.textContent =
+            weakArea.name;
+
+    }
+
+
+    if (weakAreaScoreElement) {
+
+        weakAreaScoreElement.textContent =
+            `${weakArea.score.toFixed(1)} / 5`;
+
+    }
+
+
+    /* =================================================
+       LOW RATING ALERT
+    ================================================= */
+
+    const lowRatings =
+        data.filter(
+            item =>
+                Number(item.overall || 0) <= 2
+        );
+
+
+    if (
+        alertElement &&
+        alertText
+    ) {
+
+        if (lowRatings.length) {
+
+            alertElement.classList.add(
+                "has-warning"
+            );
+
+
+            alertText.textContent =
+                `يوجد ${lowRatings.length} تقييم منخفض يحتاج إلى مراجعة.`;
+
+        }
+
+        else {
+
+            alertElement.classList.remove(
+                "has-warning"
+            );
+
+
+            alertText.textContent =
+                "لا توجد تقييمات منخفضة حاليًا.";
+
+        }
+
+    }
+
+}
+
+
+/* =====================================================
+   STARS
+===================================================== */
+
+function createStars(value) {
+
+    const rounded =
+        Math.round(value);
+
+    let result = "";
+
+    for (let i = 1; i <= 5; i++) {
+
+        result +=
+            i <= rounded
+                ? "★"
+                : "☆";
+
+    }
+
+    return result;
+
+}
+
+
+/* =====================================================
+   UPDATE STAT
+===================================================== */
+
+function updateStat(
+    scoreId,
+    barId,
+    value
+) {
+
+    const score =
+        document.getElementById(scoreId);
+
+    const bar =
+        document.getElementById(barId);
+
+
+    if (score) {
+
+        score.textContent =
+            value.toFixed(1);
+
+    }
+
+
+    if (bar) {
+
+        bar.style.width =
+            `${(value / 5) * 100}%`;
+
+    }
+
+}
+
+
+/* =====================================================
+   RENDER REVIEWS
+===================================================== */
+
+function renderReviews(data) {
+
+    const list =
+        document.getElementById(
+            "reviewList"
+        );
+
+
+    const count =
+        document.getElementById(
+            "reviewCount"
+        );
+
+
+    if (count) {
+
+        count.textContent =
+            `${data.length} تقييم`;
+
+    }
+
+
+    if (!list) return;
+
+
+    if (!data.length) {
+
+        list.innerHTML = `
+
+            <div class="empty-state">
+
+                <div class="empty-state-icon">
+                    ⭐
+                </div>
+
+                <div>
+                    لا توجد تقييمات حتى الآن
+                </div>
+
+                <small>
+                    ستظهر تقييمات النزلاء هنا
+                </small>
+
+            </div>
+
+        `;
+
+        return;
+
+    }
+
+
+    const latest =
+        [...data]
+            .reverse()
+            .slice(0, 8);
+
+
+    list.innerHTML = latest
+        .map(item => {
+
+            const date =
+                item.date
+                    ? new Date(item.date)
+                        .toLocaleDateString(
+                            "ar-SA"
+                        )
+                    : "—";
+
+
+            return `
+
+                <div class="review-item">
+
+                    <div class="review-top">
+
+                        <div class="review-stars">
+                            ${createStars(
+                                Number(item.overall || 0)
+                            )}
+                        </div>
+
+                        <div class="review-date">
+                            ${date}
+                        </div>
+
+                    </div>
+
+
+                    <strong>
+                        التقييم العام:
+                        ${Number(item.overall || 0).toFixed(1)} / 5
+                    </strong>
+
+
+                    <div class="review-details">
+
+                        <span class="review-tag">
+                            🧹 ${item.cleanliness || 0}
+                        </span>
+
+                        <span class="review-tag">
+                            🤫 ${item.quiet || 0}
+                        </span>
+
+                        <span class="review-tag">
+                            🛏️ ${item.comfort || 0}
+                        </span>
+
+                        <span class="review-tag">
+                            🤝 ${item.service || 0}
+                        </span>
+
+                        <span class="review-tag">
+                            📍 ${item.location || 0}
+                        </span>
+
+                    </div>
+
+                </div>
+
+            `;
+
+        })
+        .join("");
+
+}
+
+
+/* =====================================================
+   LOAD DASHBOARD
+===================================================== */
+/* =====================================================
+   GUEST COMMENTS
+===================================================== */
+
+function renderGuestComments(data) {
+
+    const container =
+        document.getElementById("guestComments");
+
+    const countElement =
+        document.getElementById("commentCount");
+
+
+    if (!container) return;
+
+
+    const comments =
+        data.filter(item =>
+            item.comment &&
+            item.comment.trim() !== ""
+        );
+
+
+    /* عدد الملاحظات */
+
+    if (countElement) {
+
+        countElement.textContent =
+            `${comments.length} ملاحظة`;
+
+    }
+
+
+    /* لا توجد ملاحظات */
+
+    if (!comments.length) {
+
+        container.innerHTML = `
+
+            <div class="empty-state">
+
+                <div class="empty-state-icon">
+                    💬
+                </div>
+
+                <div>
+                    لا توجد ملاحظات حتى الآن
+                </div>
+
+                <small>
+                    ستظهر ملاحظات النزلاء هنا
+                </small>
+
+            </div>
+
+        `;
+
+        return;
+
+    }
+
+
+    /* آخر 10 ملاحظات */
+
+    const latestComments =
+        [...comments]
+            .reverse()
+            .slice(0, 10);
+
+
+    container.innerHTML =
+        latestComments.map(item => {
+
+            const date =
+                item.date
+                    ? new Date(item.date)
+                        .toLocaleDateString(
+                            "ar-SA",
+                            {
+                                day: "numeric",
+                                month: "long",
+                                year: "numeric"
+                            }
+                        )
+                    : "—";
+
+
+            return `
+
+                <div class="guest-comment-item">
+
+                    <div class="guest-comment-top">
+
+                        <div class="guest-comment-stars">
+                            ${createStars(
+                                Number(item.overall || 0)
+                            )}
+                        </div>
+
+                        <div class="guest-comment-date">
+                            ${date}
+                        </div>
+
+                    </div>
+
+
+                    <p class="guest-comment-text">
+
+                        “${escapeHTML(item.comment)}”
+
+                    </p>
+
+
+                    <div class="guest-comment-details">
+
+                        <span class="guest-comment-tag">
+                            🧹 ${item.cleanliness || 0}
+                        </span>
+
+                        <span class="guest-comment-tag">
+                            🤫 ${item.quiet || 0}
+                        </span>
+
+                        <span class="guest-comment-tag">
+                            🛏️ ${item.comfort || 0}
+                        </span>
+
+                        <span class="guest-comment-tag">
+                            🤝 ${item.service || 0}
+                        </span>
+
+                        <span class="guest-comment-tag">
+                            📍 ${item.location || 0}
+                        </span>
+
+                    </div>
+
+                </div>
+
+            `;
+
+        }).join("");
+
+}
+
+
+/* =====================================================
+   SAFE TEXT
+===================================================== */
+
+function escapeHTML(text) {
+
+    const div =
+        document.createElement("div");
+
+    div.textContent =
+        text;
+
+    return div.innerHTML;
+
+}
+function loadDashboard() {
+
+    const data =
+        getRatings();
+
+
+    const average =
+        calculateAverage(
+            data,
+            "overall"
+        );
+
+
+    const cleanliness =
+        calculateAverage(
+            data,
+            "cleanliness"
+        );
+
+
+    const quiet =
+        calculateAverage(
+            data,
+            "quiet"
+        );
+
+
+    const comfort =
+        calculateAverage(
+            data,
+            "comfort"
+        );
+
+
+    const service =
+        calculateAverage(
+            data,
+            "service"
+        );
+
+
+    const location =
+        calculateAverage(
+            data,
+            "location"
+        );
+
+
+    /* SUMMARY */
+
+    const averageRating =
+        document.getElementById(
+            "averageRating"
+        );
+
+
+    const totalRatings =
+        document.getElementById(
+            "totalRatings"
+        );
+
+
+    const averageStars =
+        document.getElementById(
+            "averageStars"
+        );
+
+
+    const cleanlinessAverage =
+        document.getElementById(
+            "cleanlinessAverage"
+        );
+
+
+    const serviceAverage =
+        document.getElementById(
+            "serviceAverage"
+        );
+
+
+    if (averageRating) {
+
+        averageRating.textContent =
+            average.toFixed(1);
+
+    }
+
+
+    if (totalRatings) {
+
+        totalRatings.textContent =
+            data.length;
+
+    }
+
+
+    if (averageStars) {
+
+        averageStars.textContent =
+            createStars(average);
+
+    }
+
+
+    if (cleanlinessAverage) {
+
+        cleanlinessAverage.textContent =
+            cleanliness.toFixed(1);
+
+    }
+
+
+    if (serviceAverage) {
+
+        serviceAverage.textContent =
+            service.toFixed(1);
+
+    }
+
+
+    /* BARS */
+
+    updateStat(
+        "cleanlinessScore",
+        "cleanlinessBar",
+        cleanliness
+    );
+
+
+    updateStat(
+        "quietScore",
+        "quietBar",
+        quiet
+    );
+
+
+    updateStat(
+        "comfortScore",
+        "comfortBar",
+        comfort
+    );
+
+
+    updateStat(
+        "serviceScore",
+        "serviceBar",
+        service
+    );
+
+
+    updateStat(
+        "locationScore",
+        "locationBar",
+        location
+    );
+
+
+   /* REVIEWS */
+
+renderReviews(data);
+
+
+/* GUEST COMMENTS */
+
+renderGuestComments(data);
+
+
+/* SMART INSIGHTS */
+
+updateSmartInsights(data);
+
+}
+
+
+
+/* =====================================================
+   START
+===================================================== */
+
+loadDashboard();
+/* =====================================================
+   ALL REVIEWS MODAL
+===================================================== */
+
+const viewAllReviewsBtn =
+    document.getElementById("viewAllReviewsBtn");
+
+const reviewsModal =
+    document.getElementById("reviewsModal");
+
+const closeReviewsModal =
+    document.getElementById("closeReviewsModal");
+
+const reviewsModalOverlay =
+    document.querySelector(".reviews-modal-overlay");
+
+const allReviewsList =
+    document.getElementById("allReviewsList");
+
+const allReviewsCount =
+    document.getElementById("allReviewsCount");
+
+const reviewSearch =
+    document.getElementById("reviewSearch");
+
+const reviewFilter =
+    document.getElementById("reviewFilter");
+
+
+/* =====================================================
+   OPEN
+===================================================== */
+
+if (viewAllReviewsBtn) {
+
+    viewAllReviewsBtn.addEventListener(
+        "click",
+        () => {
+
+            reviewsModal.classList.add("active");
+
+            renderAllReviews();
+
+        }
+    );
+
+}
+
+
+/* =====================================================
+   CLOSE
+===================================================== */
+
+function closeReviewsModalFunction() {
+
+    if (reviewsModal) {
+
+        reviewsModal.classList.remove(
+            "active"
+        );
+
+    }
+
+}
+
+
+if (closeReviewsModal) {
+
+    closeReviewsModal.addEventListener(
+        "click",
+        closeReviewsModalFunction
+    );
+
+}
+
+
+if (reviewsModalOverlay) {
+
+    reviewsModalOverlay.addEventListener(
+        "click",
+        closeReviewsModalFunction
+    );
+
+}
+
+
+/* =====================================================
+   ESC
+===================================================== */
+
+document.addEventListener(
+    "keydown",
+    event => {
+
+        if (
+            event.key === "Escape" &&
+            reviewsModal &&
+            reviewsModal.classList.contains("active")
+        ) {
+
+            closeReviewsModalFunction();
+
+        }
+
+    }
+);
+
+
+/* =====================================================
+   RENDER ALL REVIEWS
+===================================================== */
+
+function renderAllReviews() {
+
+    const data =
+        getRatings();
+
+
+    const search =
+        reviewSearch
+            ? reviewSearch.value
+                .trim()
+                .toLowerCase()
+            : "";
+
+
+    const filter =
+        reviewFilter
+            ? reviewFilter.value
+            : "all";
+
+
+    const filtered =
+        data.filter(item => {
+
+            const name =
+                String(
+                    item.guestName || ""
+                ).toLowerCase();
+
+
+            const phone =
+                String(
+                    item.guestPhone || ""
+                ).toLowerCase();
+
+
+            const overall =
+                Number(
+                    item.overall || 0
+                );
+
+
+            const matchesSearch =
+                !search ||
+                name.includes(search) ||
+                phone.includes(search);
+
+
+            const matchesFilter =
+                filter === "all" ||
+                overall === Number(filter);
+
+
+            return (
+                matchesSearch &&
+                matchesFilter
+            );
+
+        });
+
+
+    if (allReviewsCount) {
+
+        allReviewsCount.textContent =
+            `${filtered.length} من أصل ${data.length} تقييم`;
+
+    }
+
+
+    if (!allReviewsList) return;
+
+
+    if (!filtered.length) {
+
+        allReviewsList.innerHTML = `
+
+            <div class="no-reviews-found">
+
+                <div>
+                    🔎
+                </div>
+
+                <strong>
+                    لا توجد تقييمات مطابقة
+                </strong>
+
+                <p>
+                    جرّبي تغيير البحث أو الفلتر
+                </p>
+
+            </div>
+
+        `;
+
+        return;
+
+    }
+
+
+    const sorted =
+        [...filtered].reverse();
+
+
+    allReviewsList.innerHTML =
+        sorted.map(item => {
+
+            const date =
+                item.date
+                    ? new Date(item.date)
+                        .toLocaleDateString(
+                            "ar-SA",
+                            {
+                                day: "numeric",
+                                month: "long",
+                                year: "numeric"
+                            }
+                        )
+                    : "—";
+
+
+            const guestName =
+                item.guestName &&
+                item.guestName.trim()
+                    ? escapeHTML(
+                        item.guestName
+                    )
+                    : "نزيل";
+
+
+            const guestPhone =
+                item.guestPhone &&
+                item.guestPhone.trim()
+                    ? escapeHTML(
+                        item.guestPhone
+                    )
+                    : "لم تتم إضافة رقم";
+
+
+            const comment =
+                item.comment &&
+                item.comment.trim()
+                    ? escapeHTML(
+                        item.comment
+                    )
+                    : "لم يكتب النزيل ملاحظة.";
+
+
+            return `
+
+                <div class="full-review-card">
+
+                    <div class="full-review-top">
+
+                        <div class="guest-identity">
+
+                            <div class="guest-avatar">
+                                👤
+                            </div>
+
+                            <div>
+
+                                <div class="guest-name">
+                                    ${guestName}
+                                </div>
+
+                                <div class="guest-phone">
+                                    📱 ${guestPhone}
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="full-review-date">
+                            ${date}
+                        </div>
+
+                    </div>
+
+
+                    <div class="full-review-overall">
+
+                        <div class="full-review-stars">
+                            ${createStars(
+                                Number(item.overall || 0)
+                            )}
+                        </div>
+
+                        <div class="full-review-score">
+                            ${Number(
+                                item.overall || 0
+                            ).toFixed(1)} / 5
+                        </div>
+
+                    </div>
+
+
+                    <div class="full-review-details">
+
+
+                        <div class="full-detail">
+
+                            <span class="full-detail-icon">
+                                🧹
+                            </span>
+
+                            <span class="full-detail-name">
+                                النظافة
+                            </span>
+
+                            <span class="full-detail-value">
+                                ${item.cleanliness || 0}/5
+                            </span>
+
+                        </div>
+
+
+                        <div class="full-detail">
+
+                            <span class="full-detail-icon">
+                                🤫
+                            </span>
+
+                            <span class="full-detail-name">
+                                الهدوء
+                            </span>
+
+                            <span class="full-detail-value">
+                                ${item.quiet || 0}/5
+                            </span>
+
+                        </div>
+
+
+                        <div class="full-detail">
+
+                            <span class="full-detail-icon">
+                                🛏️
+                            </span>
+
+                            <span class="full-detail-name">
+                                الراحة
+                            </span>
+
+                            <span class="full-detail-value">
+                                ${item.comfort || 0}/5
+                            </span>
+
+                        </div>
+
+
+                        <div class="full-detail">
+
+                            <span class="full-detail-icon">
+                                🤝
+                            </span>
+
+                            <span class="full-detail-name">
+                                الخدمة
+                            </span>
+
+                            <span class="full-detail-value">
+                                ${item.service || 0}/5
+                            </span>
+
+                        </div>
+
+
+                        <div class="full-detail">
+
+                            <span class="full-detail-icon">
+                                📍
+                            </span>
+
+                            <span class="full-detail-name">
+                                الموقع
+                            </span>
+
+                            <span class="full-detail-value">
+                                ${item.location || 0}/5
+                            </span>
+
+                        </div>
+
+
+                    </div>
+
+
+                    <div class="full-review-comment">
+
+                        <div class="full-review-comment-label">
+                            💬 ملاحظة النزيل
+                        </div>
+
+                        <p>
+                            ${comment}
+                        </p>
+
+                    </div>
+
+                </div>
+
+            `;
+
+        }).join("");
+
+}
+
+
+/* =====================================================
+   SEARCH
+===================================================== */
+
+if (reviewSearch) {
+
+    reviewSearch.addEventListener(
+        "input",
+        renderAllReviews
+    );
+
+}
+
+
+/* =====================================================
+   FILTER
+===================================================== */
+
+if (reviewFilter) {
+
+    reviewFilter.addEventListener(
+        "change",
+        renderAllReviews
+    );
+
+}
+
+</script>
+
+</body>
+
+</html>
